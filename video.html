@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nuestro Regalo ❤️</title>
+
+    <!-- FUENTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+
+    <style>
+
+        /* =====================================================
+           CONFIGURACIÓN GENERAL
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family: 'Poppins', sans-serif;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow-x: hidden;
+
+            background: transparent;
+
+            color: white;
+        }
+
+
+        /* =====================================================
+           FONDO
+        ===================================================== */
+
+        .background {
+            position: fixed;
+
+            inset: 0;
+
+            background-image: url("./img/fondo.png");
+
+            background-position: center;
+
+            background-size: cover;
+
+            background-repeat: no-repeat;
+
+            z-index: -2;
+        }
+
+        .overlay {
+            position: fixed;
+
+            inset: 0;
+
+            background: transparent;
+
+            z-index: -1;
+
+            pointer-events: none;
+        }
+
+
+        /* =====================================================
+           CONTENEDOR PRINCIPAL
+        ===================================================== */
+
+        .container {
+            width: min(1100px, 94vw);
+
+            padding: 30px 0;
+        }
+
+        .card {
+            width: 100%;
+
+            padding: 45px;
+
+            border-radius: 30px;
+
+            background: transparent;
+
+            border: 1px solid rgba(255, 255, 255, 0.22);
+
+            box-shadow: none;
+
+            backdrop-filter: none;
+
+            -webkit-backdrop-filter: none;
+        }
+
+
+        /* =====================================================
+           ENCABEZADO
+        ===================================================== */
+
+        .card-header {
+            text-align: center;
+
+            margin-bottom: 40px;
+        }
+
+        .card-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(2.2rem, 5vw, 4rem);
+
+            font-weight: 700;
+
+            margin-bottom: 15px;
+
+            color: #ffffff;
+
+            text-shadow:
+                0 2px 8px rgba(0, 0, 0, 0.75),
+                0 0 18px rgba(255, 255, 255, 0.25);
+        }
+
+        .card-header p {
+            color: #ffffff;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+
+            text-shadow:
+                0 2px 7px rgba(0, 0, 0, 0.8);
+        }
+
+
+        /* =====================================================
+           LAS 6 CARTAS
+        ===================================================== */
+
+        .letters-container {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 25px;
+
+            max-width: 900px;
+
+            margin: 0 auto;
+        }
+
+
+        /* =====================================================
+           TARJETA
+        ===================================================== */
+
+        .letter-card {
+            position: relative;
+
+            min-height: 190px;
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.28);
+
+            border-radius: 20px;
+
+            background:
+                rgba(0, 0, 0, 0.08);
+
+            cursor: pointer;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 25px;
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+
+            overflow: hidden;
+
+            backdrop-filter: blur(2px);
+
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        .letter-card::before {
+            content: "";
+
+            position: absolute;
+
+            width: 130px;
+
+            height: 130px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            filter: blur(25px);
+
+            top: -50px;
+
+            right: -50px;
+
+            pointer-events: none;
+        }
+
+        .letter-card:hover {
+            transform:
+                translateY(-8px)
+                scale(1.02);
+
+            background:
+                rgba(255, 255, 255, 0.10);
+
+            box-shadow:
+                0 15px 35px
+                rgba(0, 0, 0, 0.35),
+
+                0 0 25px
+                rgba(255, 255, 255, 0.12);
+        }
+
+        .letter-icon {
+            font-size: 55px;
+
+            margin-bottom: 15px;
+
+            filter:
+                drop-shadow(
+                    0 5px 10px
+                    rgba(0, 0, 0, 0.45)
+                );
+
+            transition:
+                transform 0.3s ease;
+        }
+
+        .letter-card:hover .letter-icon {
+            transform:
+                scale(1.12)
+                rotate(-3deg);
+        }
+
+        .letter-title {
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size: 25px;
+
+            font-weight: 700;
+
+            color: #fff;
+
+            margin-bottom: 5px;
+
+            text-shadow:
+                0 2px 7px
+                rgba(0, 0, 0, 0.75);
+        }
+
+        .letter-subtitle {
+            font-size: 12px;
+
+            color: #ffffff;
+
+            text-align: center;
+
+            text-shadow:
+                0 2px 6px
+                rgba(0, 0, 0, 0.75);
+        }
+
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        .modal {
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(10, 3, 15, 0.75);
+
+            backdrop-filter: blur(8px);
+
+            -webkit-backdrop-filter: blur(8px);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition:
+                opacity 0.3s ease,
+                visibility 0.3s ease;
+
+            z-index: 100;
+        }
+
+        .modal.active {
+            opacity: 1;
+
+            visibility: visible;
+        }
+
+
+        /* =====================================================
+           CARTA ABIERTA
+        ===================================================== */
+
+        .open-letter {
+            position: relative;
+
+            width: min(600px, 94vw);
+
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            padding: 40px 30px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fffaf2,
+                    #f8eee0
+                );
+
+            color: #4b3040;
+
+            box-shadow:
+                0 30px 80px
+                rgba(0, 0, 0, 0.5);
+
+            transform:
+                scale(0.8)
+                translateY(30px);
+
+            transition:
+                transform 0.4s ease;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+        }
+
+        .modal.active .open-letter {
+            transform:
+                scale(1)
+                translateY(0);
+        }
+
+        .open-letter::before {
+            content: "";
+
+            position: absolute;
+
+            inset: 12px;
+
+            border:
+                1px solid
+                rgba(130, 80, 100, 0.25);
+
+            pointer-events: none;
+
+            border-radius: 14px;
+        }
+
+
+        /* =====================================================
+           BOTÓN CERRAR
+        ===================================================== */
+
+        .close-button {
+            position: absolute;
+
+            top: 15px;
+
+            right: 18px;
+
+            width: 38px;
+
+            height: 38px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: #ead6df;
+
+            color: #633c50;
+
+            font-size: 22px;
+
+            cursor: pointer;
+
+            z-index: 5;
+
+            transition: 0.25s ease;
+        }
+
+        .close-button:hover {
+            transform: rotate(90deg);
+
+            background: #dcb7c7;
+        }
+
+
+        /* =====================================================
+           CONTENIDO DE LA CARTA
+        ===================================================== */
+
+        .open-letter-icon {
+            text-align: center;
+
+            font-size: 50px;
+
+            margin-bottom: 5px;
+        }
+
+        .open-letter h2 {
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            text-align: center;
+
+            font-size: 34px;
+
+            color: #693e55;
+
+            margin-bottom: 15px;
+        }
+
+        .letter-salutation {
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size: 22px;
+
+            font-style: italic;
+
+            color: #693e55;
+
+            margin-bottom: 15px;
+
+            font-weight: 600;
+
+            width: 100%;
+
+            text-align: left;
+        }
+
+        #contenidoCarta {
+            width: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+        }
+
+        .open-letter p {
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-size: 21px;
+
+            line-height: 1.8;
+
+            text-align: justify;
+
+            white-space: pre-line;
+
+            color: #4b3040;
+
+            width: 100%;
+        }
+
+
+        /* =====================================================
+           VIDEO VERTICAL
+        ===================================================== */
+
+        .video-container {
+            width: min(330px, 80vw);
+
+            aspect-ratio: 9 / 16;
+
+            margin: 15px auto;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            background: #111;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0, 0, 0, 0.30);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+        .video-container video {
+            width: 100%;
+
+            height: 100%;
+
+            display: block;
+
+            object-fit: contain;
+
+            border-radius: 18px;
+
+            background: #111;
+        }
+
+
+        /* =====================================================
+           TEXTO ESPECIAL
+        ===================================================== */
+
+        .mensaje-especial {
+            padding: 10px 5px;
+
+            width: 100%;
+        }
+
+
+        /* =====================================================
+           FIRMA
+        ===================================================== */
+
+        .signature {
+            width: 100%;
+
+            margin-top: 25px;
+
+            padding-top: 15px;
+
+            border-top: 1px dashed rgba(105, 62, 85, 0.2);
+
+            text-align: right;
+
+            font-family:
+                'Cormorant Garamond',
+                serif;
+
+            font-style: italic;
+
+            font-weight: 700;
+
+            font-size: 23px;
+
+            color: #70485e;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .card-footer {
+            text-align: center;
+
+            margin-top: 40px;
+        }
+
+        #continuar {
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.45);
+
+            padding: 15px 30px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(0, 0, 0, 0.18);
+
+            color: white;
+
+            font-family:
+                'Poppins',
+                sans-serif;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            text-shadow:
+                0 2px 6px
+                rgba(0, 0, 0, 0.75);
+
+            box-shadow:
+                0 10px 25px
+                rgba(0, 0, 0, 0.18);
+
+            transition: 0.3s ease;
+
+            backdrop-filter: blur(2px);
+
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        #continuar:hover {
+            transform:
+                translateY(-3px);
+
+            background:
+                rgba(255, 255, 255, 0.12);
+
+            box-shadow:
+                0 15px 30px
+                rgba(0, 0, 0, 0.35);
+        }
+
+
+        /* =====================================================
+           TABLET
+        ===================================================== */
+
+        @media (max-width: 800px) {
+
+            .card {
+                padding: 30px 20px;
+
+                border: none;
+            }
+
+            .letters-container {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .open-letter {
+                width: min(600px, 94vw);
+            }
+        }
+
+
+        /* =====================================================
+           CELULAR
+        ===================================================== */
+
+        @media (max-width: 520px) {
+
+            .letters-container {
+                grid-template-columns: 1fr;
+            }
+
+            .letter-card {
+                min-height: 160px;
+            }
+
+            .open-letter {
+                padding:
+                    35px 20px;
+            }
+
+            .open-letter h2 {
+                font-size: 30px;
+            }
+
+            .open-letter p {
+                font-size: 18px;
+            }
+
+            .video-container {
+                width: min(280px, 78vw);
+            }
+        }
+
+    
+        /* =====================================================
+           RESPONSIVE EXTRA PARA CELULAR
+        ===================================================== */
+        html, body {
+            width: 100%;
+            min-width: 0;
+        }
+
+        button, .letter-card {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                align-items: flex-start;
+                overflow-y: auto;
+                padding: 8px 0;
+            }
+
+            .container {
+                width: 100%;
+                padding: 10px 7px 20px;
+            }
+
+            .card {
+                padding: 24px 10px;
+                border-radius: 20px;
+            }
+
+            .card-header {
+                margin-bottom: 24px;
+            }
+
+            .card-header h1 {
+                font-size: clamp(2rem, 10vw, 2.8rem);
+                line-height: 1.08;
+            }
+
+            .card-header p {
+                font-size: .86rem;
+                line-height: 1.55;
+            }
+
+            .letters-container {
+                width: 100%;
+                gap: 12px;
+            }
+
+            .letter-card {
+                min-height: 140px;
+                padding: 18px 12px;
+            }
+
+            .letter-icon {
+                font-size: 44px;
+                margin-bottom: 8px;
+            }
+
+            .letter-title {
+                font-size: 23px;
+            }
+
+            .letter-subtitle {
+                font-size: 11px;
+            }
+
+            .card-footer {
+                margin-top: 24px;
+            }
+
+            #continuar {
+                width: min(90vw, 320px);
+                min-height: 46px;
+                padding: 11px 18px;
+            }
+
+            .modal {
+                padding: 8px;
+            }
+
+            .open-letter {
+                width: min(96vw, 520px);
+                max-height: 94svh;
+                padding: 34px 15px 20px;
+                border-radius: 16px;
+            }
+
+            .open-letter h2 {
+                font-size: clamp(1.7rem, 8vw, 2.2rem);
+                line-height: 1.1;
+                padding: 0 24px;
+            }
+
+            .letter-salutation {
+                font-size: 19px;
+                line-height: 1.35;
+            }
+
+            .open-letter p {
+                font-size: 17px;
+                line-height: 1.65;
+                text-align: left;
+            }
+
+            .video-container {
+                width: min(78vw, 300px);
+                max-height: 66svh;
+            }
+
+            .signature {
+                font-size: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- Música compartida entre la portada, las cartas y el álbum -->
+    <audio id="music" loop>
+        <source src="./music/fondo.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- =====================================================
+         FONDO
+    ===================================================== -->
+
+    <div class="background"></div>
+
+    <div class="overlay"></div>
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+    ===================================================== -->
+
+    <main class="container">
+
+        <div class="card">
+
+
+            <!-- =================================================
+                 ENCABEZADO
+            ================================================= -->
+
+            <header class="card-header">
+
+                <h1>
+                    Un pequeño regalo para ti ❤️
+                </h1>
+
+                <p>
+                    Hay palabras que merecen ser guardadas.
+                    <br>
+                    Abre cada una de estas pequeñas cartas
+                    y descubre el mensaje que tenemos para ti.
+                </p>
+
+            </header>
+
+
+            <!-- =================================================
+                 LAS 6 CARTAS
+            ================================================= -->
+
+            <div class="letters-container">
+
+
+                <!-- ===============================
+                     CARTA 1
+                ================================ -->
+
+                <div
+                    class="letter-card"
+                    onclick="abrirCarta(0)"
+                >
+
+                    <div class="letter-icon">
+                        💌
+                    </div>
+
+                    <div class="letter-title">
+                        Carta 1
+                    </div>
+
+                    <div class="letter-subtitle">
+                        Un mensaje especial
+                    </div>
+
+                </div>
+
+
+                <!-- ===============================
+                     CARTA 2
+                ================================ -->
+
+                <div
+                    class="letter-card"
+                    onclick="abrirCarta(1)"
+                >
+
+                    <div class="letter-icon">
+                        💌
+                    </div>
+
+                    <div class="letter-title">
+                        Carta 2
+                    </div>
+
+                    <div class="letter-subtitle">
+                        Gracias por todo
+                    </div>
+
+                </div>
+
+
+                <!-- ===============================
+                     CARTA 3
+                ================================ -->
+
+                <div
+                    class="letter-card"
+                    onclick="abrirCarta(2)"
+                >
+
+                    <div class="letter-icon">
+                        💌
+                    </div>
+
+                    <div class="letter-title">
+                        Carta 3
+                    </div>
+
+                    <div class="letter-subtitle">
+                        Momentos juntas
+                    </div>
+
+                </div>
+
+
+                <!-- ===============================
+                     CARTA 4
+                ================================ -->
+
+                <div
+                    class="letter-card"
+                    onclick="abrirCarta(3)"
+                >
+
+                    <div class="letter-icon">
+                        💌
+                    </div>
+
+                    <div class="letter-title">
+                        Carta 4
+                    </div>
+
+                    <div class="letter-subtitle">
+                        Lo que significas
+                    </div>
+
+                </div>
+
+
+                <!-- ===============================
+                     CARTA 5
+                ================================ -->
+
+                <div
+                    class="letter-card"
+                    onclick="abrirCarta(4)"
+                >
+
+                    <div class="letter-icon">
+                        💌
+                    </div>
+
+                    <div class="letter-title">
+                        Carta 5
+                    </div>
+
+                    <div class="letter-subtitle">
+                        Siempre contigo
+                    </div>
+
+                </div>
+
+
+                <!-- ===============================
+                     CARTA 6
+                ================================ -->
+
+                <div
+                    class="letter-card"
+                    onclick="abrirCarta(5)"
+                >
+
+                    <div class="letter-icon">
+                        💌
+                    </div>
+
+                    <div class="letter-title">
+                        Carta 6
+                    </div>
+
+                    <div class="letter-subtitle">
+                        Con todo mi amor
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 BOTÓN FINAL
+            ================================================= -->
+
+            <div class="card-footer">
+
+                <button id="continuar">
+                    ❤️ Siempre juntas ❤️
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         MODAL
+    ===================================================== -->
+
+    <div
+        class="modal"
+        id="modal"
+        onclick="cerrarSiFondo(event)"
+    >
+
+        <div
+            class="open-letter"
+            onclick="event.stopPropagation()"
+        >
+
+
+            <!-- BOTÓN CERRAR -->
+
+            <button
+                class="close-button"
+                onclick="cerrarCarta()"
+                aria-label="Cerrar carta"
+            >
+                ×
+            </button>
+
+
+            <!-- ICONO -->
+
+            <div class="open-letter-icon">
+                ❤️
+            </div>
+
+
+            <!-- TÍTULO -->
+
+            <h2 id="tituloCarta">
+                Con todo el amor ❤️
+            </h2>
+
+
+            <!-- SALUDO -->
+
+            <div
+                class="letter-salutation"
+                id="saludoCarta"
+            >
+            </div>
+
+
+            <!-- CONTENIDO -->
+
+            <div id="contenidoCarta">
+            </div>
+
+
+            <!-- FIRMA -->
+
+            <div
+                class="signature"
+                id="firmaCarta"
+            >
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+
+        /* =====================================================
+           CARTAS
+        ===================================================== */
+
+        const cartas = [
+
+            /* =================================================
+               CARTA 1 - VIDEO
+            ================================================= */
+
+            {
+                titulo: "Con todo el amor ❤️",
+
+                contenido: `
+
+                    <div class="video-container">
+
+                        <video
+                            controls
+                            playsinline
+                            preload="metadata"
+                        >
+
+                            <source
+                                src="./mi_video.mp4"
+                                type="video/mp4"
+                            >
+
+                            Tu navegador no puede reproducir
+                            este video.
+
+                        </video>
+
+                    </div>
+
+                `,
+
+                firma: "Con todo mi cariño, Guillermo"
+            },
+
+
+            /* =================================================
+               CARTA 2
+            ================================================= */
+
+            {
+                titulo: "Lo mejor del mundo",
+
+                saludo: "Para mi gran madre,",
+
+                contenido: `Un solo día al año no basta para agradecerte todo lo que has hecho por mí. Pienso en la palabra amor y lo primero que se me viene a la mente eres tú 
+Has sido mi refugio, mi guía y mi mayor apoyo en cada etapa de mi vida. ❤️‍🩹
+Gracias por tus sacrificios en silencio, por tus abrazos que todo lo curan y por enseñarme a levantarme con fuerza. Eres el pilar de nuestra familia, mi gran ejemplo a seguir y mi reina. Te amito madrecita 🩷🥰
+Le pido a Dios que te cuide que te dé salud, paz y felicidad. Gracias por ser mi mamá, mi amiga y mi orgullo absoluto. ¡Te amo con todo mi corazón! 🩷🥹 
+Feliz día mami 🩷 te amo muchísimo 🩷💋`,
+
+                firma: "Con todo mi amor, Nico"
+            },
+
+
+            /* =================================================
+               CARTA 3
+            ================================================= */
+
+            {
+                 saludo: "Para mi mujer especial,",
+
+                contenido: `Hoy quiero tomarme un momento para decirte todo lo que a veces en el día a día se me olvida expresar con palabras. 💭💗 Agradecerte siempre por todo lo que me has dado, no solo en cosas materiales o los sacrificios que has hecho por mí, sino en cada abrazo 🤗, en cada palabra de aliento 💕 y en la dedicación con la que me cuidas siempre 🫶🏻
+
+Gracias por cada una de las enseñanzas que me has dejado a lo largo de mi vida 🌷, por tus consejos 💭 y por ser esa guía incondicional en mi camino ✨
+
+Nunca olvides que te amo con todo mi corazón ❤️ y que eres mi persona favorita 🥹💗, esa persona a la que siempre voy a buscar sin importar hora, motivo o distancia 🫂
+
+Espero que hoy sientas todo el amor y el cariño que te mereces 💐, no solo hoy por ser tu día, sino todos los días de tu vida ✨💖
+
+¡Gracias por ser la mejor mamá del mundo! 🩷 Te amo 🩷💕`,
+
+                firma: "Para mi mamita de Beba🩷"
+            },
+
+
+            /* =================================================
+               CARTA 4
+            ================================================= */
+
+            {
+                 saludo: "Siempre la mejor",
+
+                contenido: `Holi madre mía 💛🥹
+
+Te amo con toda el alma ❤️.
+Se que un solo día no me alcanza para decirte lo excelente, lo fuerte y lo maravillosa que eres. 🌷✨
+
+Gracias por cada desvelo 🌙, por cada abrazo 🤗, por cada besito 💋, cada ratito que estuviste a mi lado y que me dio paz cuando el mundo se sentía grande. 🫂💗 Gracias por tu amor que no pone condiciones 💕, por tu paciencia infinita 🥹 y por el esfuerzo enorme que haces por nosotras todos los días sin quejarnos. 🌸🫶🏻
+
+Todo lo bueno que hay en mí empezó contigo. ❤️ Eres mi ejemplo 🌟, mi refugio 🏡 y mi mayor bendición. 🙏🏻💖
+
+Te amo demasiado, hoy y todos los días de mi vida. 🩷✨
+Gracias por ser mi mamá ❤️🌷`,
+
+                firma: "Para mi favorita de Noe🩷"
+            },
+
+
+            /* =================================================
+               CARTA 5
+            ================================================= */
+
+            {
+                 saludo: "Para mi unica reina",
+
+                contenido: `Querida mamita mia💛
+
+Mamita, yo sé que te digo que te amo todos los días ❤️, y probablemente ya estés acostumbrada a escucharme decirlo, pero aun así siento que nunca voy a encontrar suficientes palabras para explicarte cuánto significa ese “te amo” cuando te lo digo. 🥹💗 Porque no es simplemente una frase que repito por costumbre; cada vez que te lo digo, lo siento con todo mi corazón. ❤️✨
+
+Estoy completamente agradecida por tenerte en mi vida. 🌷 Gracias por estar conmigo en las buenas, en las malas, en mis mejores momentos y también en mis peores días. 🫂 Gracias por no irte cuando las cosas se ponen difíciles, por preocuparte por mí, por cuidarme, por escucharme y por quererme incluso cuando quizás ni yo misma sé cómo explicar lo que siento. 💕🫶🏻
+
+Contigo siento que puedo hablar de todo. 💬💗 Siempre hemos tenido una conexión muy bonita y agradezco muchísimo poder contar contigo, saber que me escuchas y que puedo expresarte lo que siento sin miedo. 🌸 Me encanta saber que, incluso cuando la vida se pone difícil, podemos hablar, entendernos y apoyarnos. 🤍 Eres esa persona con la que puedo ser completamente yo misma, y eso es algo que valoro muchísimo. 🥹 Nuestra relación es una de las cosas más bonitas que tengo en mi vida, porque no solo eres mi mamá, también eres mi apoyo, mi confianza y una de las personas con las que más me gusta compartir mis momentos. 💖 Y quiero que sepas que, así como tú siempre has estado dispuesta a escucharme y entenderme, yo también quiero estar siempre para escucharte, comprenderte y acompañarte en todo lo que necesites. 🫂🌷
+
+Si pudiera darte todo lo que existe para hacerte feliz, te lo daría. 🎁💗 Si pudiera quitarte cada preocupación, cada tristeza y cada momento difícil, lo haría sin pensarlo. 🥺 Si pudiera devolverte todo lo que has hecho por mí, probablemente necesitaría más de una vida para hacerlo, porque hay cosas que una persona nunca puede pagar con regalos: el amor, los sacrificios, el tiempo, los cuidados y todos esos momentos en los que simplemente estuviste ahí. ❤️🌷
+
+Y quiero que nunca olvides algo: tú tampoco vas a estar sola mientras yo esté aquí. 🫶🏻 Así como tú has estado para mí, yo quiero estar para ti. 💕 Quiero acompañarte cuando estés feliz, abrazarte cuando estés triste, escucharte cuando necesites hablar y quedarme contigo cuando sientas que todo se vuelve demasiado pesado. 🫂💗 No quiero que tengas que enfrentar la vida pensando que no tienes a nadie, porque me tienes a mí. ❤️
+
+Quizás algún día yo crezca, tenga mi propia vida y las cosas cambien, pero nunca va a cambiar el lugar que tienes en mi corazón. 🥹❤️ Siempre voy a ser tu hija y siempre voy a querer saber cómo estás, cómo te sientes y si necesitas algo. 🌷 Siempre voy a querer verte sonreír y siempre voy a querer hacerte sentir tan querida como tú me has hecho sentir a mí. 😊💖
+
+Y hay algo que quizás nunca te he explicado de esta manera: mi planeta favorito es Venus 🌙✨, y Venus siempre me hace pensar en ti. No solamente porque me parece hermoso, sino porque cuando pienso en él, pienso en una luz que destaca en medio de la oscuridad. ✨🌌
+
+Y tú eres así para mí. ❤️
+
+No importa cuánta oscuridad haya alrededor, cuántos problemas existan o qué tan difícil pueda ser un día; de alguna manera, tú siempre terminas siendo la persona que más ilumina mi vida. 🌟 Eres esa luz que puedo reconocer incluso cuando todo parece estar oscuro. ✨ Eres una de las personas que hacen que mi mundo se sienta un poquito menos pesado. 💗
+
+Por eso, si algún día te sientes triste, quiero que recuerdes a Venus. 🌙✨ Recuerda que para mí ese planeta siempre va a tener un pedacito de ti. 💕 Y cuando mires al cielo, quiero que recuerdes que existe alguien aquí abajo que te ama con todo su corazón ❤️ y que estaría dispuesto a hacer muchísimo por ti. 🫶🏻
+
+Mamá, no eres perfecta y yo tampoco lo soy. ❤️ Nunca vamos a serlo. Podemos tener días difíciles, pero también tenemos muchísimos momentos en los que nos reímos, hablamos de todo y disfrutamos estar juntas. 🥰 Y para mí, todo eso también forma parte de nuestro amor. 💕 No necesito que nuestra relación sea perfecta para saber que eres una de las personas más importantes de mi vida. 🌷❤️
+
+Gracias por cada abrazo. 🤗 Gracias por cada “¿ya comiste?”. 🥹 Gracias por cada preocupación. 💗 Gracias por cada consejo, incluso aquellos que quizás no quise escuchar en el momento. 🌸 Gracias por cada sacrificio que hiciste por mí. ❤️ Gracias por cada vez que pusiste mis necesidades antes que las tuyas. 🫶🏻 Gracias por cada noche, cada mañana, cada palabra y cada pequeño detalle que quizás tú olvidaste, pero que yo algún día recordaré. 💐✨
+
+Y aunque te diga “te amo” todos los días, quiero que sepas que nunca lo digo vacío. ❤️ Cada día que te lo digo significa: “Gracias por existir”. 🌷 Significa: “Gracias por ser mi mamá”. 👩‍👧 Significa: “Gracias por estar aquí”. 🫂 Significa: “No quiero imaginar mi vida sin ti”. 💗 Significa: “Si algún día necesitas de mí, aquí voy a estar”. ❤️🫶🏻
+
+Te amo más de lo que puedo explicar, más de lo que cabe en una carta y más de lo que probablemente pueda demostrarte en toda una vida. 💖✨ Y si pudiera volver a elegir quién quiero que sea mi mamá, te elegiría a ti una y otra vez, sin cambiar absolutamente nada. 🥹❤️
+
+Así que sí, mamá, te voy a seguir diciendo “te amo” todos los días. 💕 Y aunque ya lo hayas escuchado mil veces, espero que nunca te canses de escucharlo, porque mientras tenga la oportunidad de decírtelo, voy a hacerlo. 🫶🏻🌷
+
+Te amo hoy, te voy a amar mañana y te voy a amar en todos los días que la vida me permita tenerte conmigo. ❤️✨
+
+Tú eres mi Venus, mamá: la luz que más reconozco cuando todo lo demás se vuelve oscuro. 🌙✨❤️`,
+
+                firma: "Para mi señora amada de tu Nanita🩷"
+            },
+
+
+            /* =================================================
+               CARTA 6
+            ================================================= */
+
+            {
+                 saludo: "Para mi luz en la oscuridad",
+
+                contenido: `Mi mamita
+
+Para la mamá más hermosa que hay en este mundo✨👑,te quiero agradecer por todo lo que nos has dado te quiero decir que te amo y no sabes cuánto✨si en otra vida me dieran a escoger la mamá definitivamente serías tú🤍no hay palabras para expresar lo mucho que te amo te quiero y te adoro gracias por estar siempre a mi lado y aconsejarme,por protegerme y enseñarme que está bien y que está mal🥹✨ no sabes cuánto aprecio todo lo que me das por más mínimo que sea💞
+Gracias por no rendirte💪🏽✨ y por tener a todas estas princesas que hoy te aman y te adoran y te quieren👁️🫦👁️recuerda que siempre voy a estar para ti te amo y te adoro mi reina hermosa✨🤍😸
+Te amo hasta el infinito ida y vuelta a pasitos de tortuga 🐢🤍✨`,
+
+                firma: "Para mi mami querida de luzu🩷"
+            },
+
+        ];
+
+
+        /* =====================================================
+           ABRIR CARTA
+        ===================================================== */
+
+        function abrirCarta(numero) {
+
+            const modal =
+                document.getElementById("modal");
+
+            const titulo =
+                document.getElementById("tituloCarta");
+
+            const saludo =
+                document.getElementById("saludoCarta");
+
+            const contenido =
+                document.getElementById("contenidoCarta");
+
+            const firma =
+                document.getElementById("firmaCarta");
+
+
+            /*
+             * Cambiar título
+             */
+
+            titulo.textContent =
+                cartas[numero].titulo || "";
+
+
+            /*
+             * Saludo opcional
+             */
+
+            if (cartas[numero].saludo) {
+
+                saludo.style.display =
+                    "block";
+
+                saludo.textContent =
+                    cartas[numero].saludo;
+
+            } else {
+
+                saludo.style.display =
+                    "none";
+
+                saludo.textContent =
+                    "";
+
+            }
+
+
+            /*
+             * Cambiar contenido
+             */
+
+            if (cartas[numero].contenido.includes("<div")) {
+
+                contenido.innerHTML =
+                    cartas[numero].contenido;
+
+            } else {
+
+                contenido.innerHTML =
+                    "<p>" +
+                    cartas[numero].contenido +
+                    "</p>";
+
+            }
+
+
+            /*
+             * Cambiar firma
+             */
+
+            if (cartas[numero].firma) {
+
+                firma.style.display =
+                    "block";
+
+                firma.textContent =
+                    cartas[numero].firma;
+
+            } else {
+
+                firma.style.display =
+                    "none";
+
+                firma.textContent =
+                    "";
+
+            }
+
+
+            /*
+             * Mostrar carta
+             */
+
+            modal.classList.add("active");
+
+
+            /*
+             * Bloquear desplazamiento
+             * de la página de fondo.
+             */
+
+            document.body.style.overflow =
+                "hidden";
+        }
+
+
+        /* =====================================================
+           CERRAR CARTA
+        ===================================================== */
+
+        function cerrarCarta() {
+
+            const modal =
+                document.getElementById("modal");
+
+
+            /*
+             * Buscar video
+             */
+
+            const video =
+                document.querySelector(
+                    "#contenidoCarta video"
+                );
+
+
+            /*
+             * Detener video si existe
+             */
+
+            if (video) {
+
+                video.pause();
+
+                video.currentTime = 0;
+            }
+
+
+            /*
+             * Cerrar modal
+             */
+
+            modal.classList.remove("active");
+
+
+            /*
+             * Restaurar desplazamiento
+             */
+
+            document.body.style.overflow =
+                "";
+        }
+
+
+        /* =====================================================
+           CERRAR HACIENDO CLIC FUERA
+        ===================================================== */
+
+        function cerrarSiFondo(event) {
+
+            if (
+                event.target.id === "modal"
+            ) {
+
+                cerrarCarta();
+            }
+        }
+
+
+        /* =====================================================
+           CERRAR CON ESC
+        ===================================================== */
+
+        document.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (
+                    event.key === "Escape"
+                ) {
+
+                    cerrarCarta();
+                }
+
+            }
+        );
+
+
+    </script>
+
+
+<script>
+    // Mantener la música al entrar a esta página desde index.html.
+    const musicaCartas = document.getElementById("music");
+
+    function restaurarMusica() {
+        if (!musicaCartas) return;
+
+        const tiempoGuardado = parseFloat(localStorage.getItem("musicTime") || "0");
+        const estabaReproduciendo = localStorage.getItem("musicPlaying") === "true";
+
+        const continuar = () => {
+            try {
+                if (Number.isFinite(tiempoGuardado) && tiempoGuardado > 0) {
+                    musicaCartas.currentTime = tiempoGuardado;
+                }
+            } catch (e) {}
+
+            if (estabaReproduciendo) {
+                musicaCartas.play().catch(() => {});
+            }
+        };
+
+        if (musicaCartas.readyState >= 1) continuar();
+        else musicaCartas.addEventListener("loadedmetadata", continuar, { once: true });
+    }
+
+    restaurarMusica();
+
+    if (musicaCartas) {
+        musicaCartas.addEventListener("timeupdate", () => {
+            localStorage.setItem("musicTime", musicaCartas.currentTime);
+        });
+
+        musicaCartas.addEventListener("play", () => {
+            localStorage.setItem("musicPlaying", "true");
+        });
+
+        musicaCartas.addEventListener("pause", () => {
+            localStorage.setItem("musicPlaying", "false");
+        });
+    }
+
+    // Último paso: las 6 cartas -> álbum.
+    const botonAlbum = document.getElementById("continuar");
+
+    if (botonAlbum) {
+        botonAlbum.addEventListener("click", () => {
+            if (musicaCartas) {
+                localStorage.setItem("musicTime", musicaCartas.currentTime);
+                localStorage.setItem("musicPlaying", "true");
+            }
+
+            window.location.href = "album.html";
+        });
+    }
+</script>
+
+</body>
+</html>

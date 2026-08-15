@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Álbum de Fotos para Mamá</title>
+    <style>
+        :root {
+            --tamano-foto-grupo-grande: 82%;
+            --tamano-foto-grupo-mediano: 90%;
+            --tamano-foto-grupo-pequeno: 100%;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #3a0c32, #5b134d 42%, #2b0826);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .corazones {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 9999;
+        }
+
+        .corazon {
+            position: absolute;
+            top: -50px;
+            color: #ff7eb9;
+            animation: caer linear infinite;
+        }
+
+        @keyframes caer {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .libro {
+            width: min(1250px, 96vw);
+            height: min(820px, 90vh);
+            background:
+                linear-gradient(180deg, rgba(247, 236, 255, 0.15), rgba(240, 225, 255, 0.08)),
+                url('./img/Fondo2.png') center center / cover no-repeat;
+            border: 4px solid #5a351f;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.45),
+                inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+            animation: flotarLibro 5s ease-in-out infinite;
+        }
+
+        @keyframes flotarLibro {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .libro::before {
+            content: "";
+            position: absolute;
+            inset: 14px;
+            border-radius: 10px;
+            border: 2px solid rgba(122, 77, 34, 0.35);
+            pointer-events: none;
+        }
+
+        .contenido-paginas {
+            flex: 1;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+        }
+
+        .pagina {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .pagina.activa {
+            display: flex;
+        }
+
+        .lado {
+            flex: 1;
+            padding: 25px 20px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lado::before {
+            content: "";
+            position: absolute;
+            inset: 10px 8px;
+            border-radius: 18px;
+            background: rgba(255, 250, 244, 0.08);
+            border: 1px solid rgba(109, 71, 31, 0.18);
+            z-index: 0;
+        }
+
+        .contenedor-foto {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 450px);
+            height: 380px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            margin-top: 0;
+        }
+
+        .contenedor-foto:hover {
+            transform: scale(1.03) rotate(-1deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(255, 120, 180, 0.5);
+        }
+
+        .contenedor-foto img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            object-position: top center;
+            border-radius: 8px;
+            aspect-ratio: auto;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            animation: aparecerFoto 0.8s ease;
+        }
+
+        @keyframes aparecerFoto {
+            from {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .contenedor-foto img {
+            max-width: 100% !important;
+            max-height: 100% !important;
+        }
+
+        .contenedor-foto.vertical img {
+            max-height: 100%;
+            width: auto;
+            max-width: 100% !important;
+        }
+
+        .contenedor-foto.horizontal img {
+            max-width: 100%;
+            height: auto;
+            max-height: 100% !important;
+        }
+
+        .contenedor-foto p {
+            position: absolute;
+            inset: 8px;
+            z-index: 3;
+            background: rgba(45, 12, 38, 0.92);
+            color: #ffffff;
+            font-size: 1.15rem;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.4;
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.9);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: inset 0 0 15px rgba(255, 182, 193, 0.3);
+            border: 1px solid rgba(255, 182, 193, 0.4);
+        }
+
+        .contenedor-foto.mostrar-mensaje p {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .contenedor-foto::after {
+            content: "💬 Toca la foto";
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.65);
+            color: #fff;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            border-radius: 12px;
+            z-index: 2;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contenedor-foto.mostrar-mensaje::after {
+            opacity: 0;
+        }
+
+        .barra-inferior {
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 25px;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(5px);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-nav {
+            background: linear-gradient(135deg, #e91e63, #8e24aa);
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 12px 24px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            transition: all 0.2s ease;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-nav:hover:not(:disabled) {
+            background: linear-gradient(135deg, #ff4081, #ab47bc);
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 6px 16px rgba(255, 64, 129, 0.5);
+        }
+
+        .btn-nav:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.2);
+            cursor: not-allowed;
+            box-shadow: none;
+            text-shadow: none;
+        }
+
+        .numero-pagina {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+        }
+
+        @media (max-width: 700px) {
+            .libro {
+                height: 92vh;
+            }
+
+            .pagina.activa {
+                flex-direction: column;
+            }
+
+            .lado {
+                padding: 12px 10px 10px 10px;
+                gap: 8px;
+            }
+
+            .contenedor-foto {
+                width: 95%;
+                height: 220px;
+            }
+
+            .contenedor-foto p {
+                font-size: 0.9rem;
+                padding: 10px;
+            }
+
+            .btn-nav {
+                padding: 8px 14px;
+                font-size: 0.9rem;
+            }
+        }
+    
+        /* =====================================================
+           RESPONSIVE EXTRA PARA CELULAR
+        ===================================================== */
+        html, body {
+            width: 100%;
+            min-width: 0;
+        }
+
+        button {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 6px;
+                align-items: center;
+                overflow: hidden;
+            }
+
+            .libro {
+                width: 100%;
+                height: calc(100vh - 12px);
+                max-height: none;
+                border-width: 2px;
+                border-radius: 12px;
+                animation: none;
+            }
+
+            .libro::before {
+                inset: 7px;
+                border-width: 1px;
+            }
+
+            .contenido-paginas {
+                min-height: 0;
+            }
+
+            .pagina.activa {
+                flex-direction: column;
+                min-height: 0;
+            }
+
+            .lado {
+                min-height: 0;
+                flex: 1 1 50%;
+                padding: 8px 7px;
+                gap: 5px;
+            }
+
+            .lado::before {
+                inset: 4px;
+                border-radius: 10px;
+            }
+
+            .contenedor-foto {
+                width: min(94%, 420px);
+                height: min(34vh, 250px);
+                min-height: 145px;
+                padding: 7px;
+                border-radius: 10px;
+            }
+
+            .contenedor-foto p {
+                inset: 5px;
+                padding: 10px;
+                font-size: .82rem;
+                line-height: 1.3;
+            }
+
+            .contenedor-foto::after {
+                content: "💬 Toca";
+                bottom: 7px;
+                right: 7px;
+                padding: 3px 7px;
+                font-size: .65rem;
+            }
+
+            .barra-inferior {
+                height: 62px;
+                flex-shrink: 0;
+                padding: 0 8px;
+                gap: 6px;
+            }
+
+            .btn-nav {
+                min-height: 42px;
+                padding: 7px 10px;
+                font-size: .78rem;
+                border-width: 1px;
+                white-space: nowrap;
+            }
+
+            .numero-pagina {
+                padding: 5px 8px;
+                font-size: .78rem;
+                white-space: nowrap;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .contenedor-foto {
+                height: 29vh;
+                min-height: 125px;
+            }
+
+            .contenedor-foto p {
+                font-size: .74rem;
+            }
+
+            .barra-inferior {
+                height: 58px;
+            }
+
+            .btn-nav {
+                padding: 6px 8px;
+                font-size: .7rem;
+            }
+
+            .numero-pagina {
+                font-size: .7rem;
+                padding: 4px 6px;
+            }
+        }
+
+        @media (max-height: 600px) and (max-width: 700px) {
+            .contenedor-foto {
+                height: 27vh;
+                min-height: 105px;
+            }
+
+            .barra-inferior {
+                height: 54px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Música compartida con las páginas anteriores -->
+    <audio id="music" loop>
+        <source src="./music/fondo.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="corazones" id="corazonesContainer"></div>
+
+    <div class="libro">
+        <div class="contenido-paginas" id="contenidoPaginas">
+            <!-- HOJA 1 -->
+            <div class="pagina activa">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto1.jpg" alt="Foto 1" loading="lazy">
+                        <p>Mamá, gracias por darme la vida y llenarla de amor. 💖<br>Eres mi primer hogar y mi lugar seguro.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto2.jpg" alt="Foto 2" loading="lazy">
+                        <p>Tu amor es el regalo más grande que he recibido.<br>Gracias por creer en mí incluso cuando yo dudaba.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 2 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto3.jpg" alt="Foto 3" loading="lazy">
+                        <p>Siempre encuentro paz en tus abrazos.<br>Tu sonrisa ilumina mis días.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto4.jpg" alt="Foto 4" loading="lazy">
+                        <p>Gracias por cada sacrificio que hiciste por mí.<br>Eres mi ejemplo de fortaleza y valentía.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 3 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto5..jpg" alt="Foto 5" loading="lazy">
+                        <p>Contigo aprendí el verdadero significado del amor.<br>Gracias por nunca rendirte conmigo.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto6.jpg" alt="Foto 6" loading="lazy">
+                        <p>Tu cariño ha sido mi mayor bendición.<br>Siempre serás mi inspiración.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 4 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto7.jpg" alt="Foto 7" loading="lazy">
+                        <p>Eres la mejor mamá que la vida pudo darme.<br>Gracias por cada consejo lleno de amor.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto8.jpg" alt="Foto 8" loading="lazy">
+                        <p>Tu paciencia es infinita.<br>Contigo los momentos simples se vuelven inolvidables.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 5 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto9.jpg.jpg" alt="Foto 9" loading="lazy">
+                        <p>Tu amor nunca ha conocido límites.<br>Gracias por cuidar de mí todos estos años.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto10.jpg" alt="Foto 10" loading="lazy">
+                        <p>Eres el corazón de nuestra familia.<br>Siempre encuentro esperanza en tus palabras.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 6 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto11.jpg" alt="Foto 11" loading="lazy">
+                        <p>Gracias por enseñarme a luchar por mis sueños.<br>Eres una mujer increíble.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto12.jpg" alt="Foto 12" loading="lazy">
+                        <p>Tu amor hace que todo sea mejor.<br>No importa la edad que tenga, siempre te necesitaré.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 7 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto13.jpg" alt="Foto 13" loading="lazy">
+                        <p>Gracias por enseñarme a nunca rendirme.<br>Tu bondad hace del mundo un lugar mejor.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto14.jpg" alt="Foto 14" loading="lazy">
+                        <p>Eres mi refugio en los días difíciles.<br>Gracias por cada desvelo y cada abrazo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 8 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto15.jpg" alt="Foto 15" loading="lazy">
+                        <p>Siempre estaré orgulloso(a) de ser tu hijo(a).<br>Eres mi mayor orgullo.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto16.jpg" alt="Foto 16" loading="lazy">
+                        <p>Gracias por celebrar cada uno de mis logros.<br>Tu felicidad también es la mía.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 9 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto17.jpg" alt="Foto 17" loading="lazy">
+                        <p>Eres un regalo de Dios para mi vida.<br>Gracias por enseñarme con el ejemplo.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto18.jpg" alt="Foto 18" loading="lazy">
+                        <p>Nunca dejaré de admirarte.<br>Eres la persona más especial de mi vida.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 10 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto19.jpg" alt="Foto 19" loading="lazy">
+                        <p>Gracias por llenar mi infancia de amor.<br>Tus abrazos curan cualquier tristeza.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto20.jpg" alt="Foto 20" loading="lazy">
+                        <p>Gracias por tu apoyo incondicional.<br>Siempre estarás en mi corazón.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 11 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto21.jpg" alt="Foto 21" loading="lazy">
+                        <p>Eres mi fuerza cuando siento que no puedo más.<br>Gracias por cada palabra de aliento.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto22.jpg" alt="Foto 22" loading="lazy">
+                        <p>Tu amor me acompaña a donde vaya.<br>Eres la razón de muchas de mis sonrisas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 12 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto23.jpg" alt="Foto 23" loading="lazy">
+                        <p>Gracias por hacer de nuestra casa un hogar.<br>Tu presencia hace todo más bonito.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto24.jpg" alt="Foto 24" loading="lazy">
+                        <p>Siempre has sido mi mejor ejemplo.<br>Gracias por enseñarme el valor de la familia.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 13 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto25.jpg" alt="Foto 25" loading="lazy">
+                        <p>Gracias por cada sonrisa compartida.<br>Tu amor ilumina nuestro camino.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto26.jpg" alt="Foto 26" loading="lazy">
+                        <p>Cada momento a tu lado es un tesoro.<br>Gracias por ser la mejor mamá.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 14 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto27.jpg" alt="Foto 27" loading="lazy">
+                        <p>Eres nuestra guía y nuestra inspiración.<br>Gracias por darnos siempre lo mejor.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto28.jpg" alt="Foto 28" loading="lazy">
+                        <p>Tu bondad y amor no tienen límites.<br>Te amamos infinitamente.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 15 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto29.jpg" alt="Foto 29" loading="lazy">
+                        <p>Gracias por tus abrazos de oso.<br>En ellos encuentro refugio y paz.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto30.jpg" alt="Foto 30" loading="lazy">
+                        <p>Gracias por hacernos sonreír cada día.<br>Eres la luz de nuestro hogar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 16 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto31.jpg" alt="Foto 31" loading="lazy">
+                        <p>Tu paciencia y comprensión nos guían.<br>Gracias por amarnos incondicionalmente.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto32.jpg" alt="Foto 32" loading="lazy">
+                        <p>Gracias por ser la piedra angular de la familia.<br>Te admiramos con todo el corazón.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 17 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto33.jpg" alt="Foto 33" loading="lazy">
+                        <p>Eres la reina de nuestros corazones.<br>Gracias por tanto amor y dedicación.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto34.jpg" alt="Foto 34" loading="lazy">
+                        <p>Cada recuérdame a tu lado es inolvidable.<br>Gracias por hacernos tan felices.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 18 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto35.jpg" alt="Foto 35" loading="lazy">
+                        <p>Gracias por cada consejo en el momento justo.<br>Tu sabiduría nos guía siempre.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto36.jpg" alt="Foto 36" loading="lazy">
+                        <p>Tu ternura llena nuestras vidas de alegría.<br>Eres única y especial.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 19 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto37.jpg" alt="Foto 37" loading="lazy">
+                        <p>Gracias por enseñarnos a amar con sinceridad.<br>Tu legado es de puro amor.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto38.jpg" alt="Foto 38" loading="lazy">
+                        <p>A tu lado la vida es infinitamente hermosa.<br>Gracias por ser como eres.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 20 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto39.jpeg" alt="Foto 39" loading="lazy">
+                        <p>Gracias por regalarnos los mejores recuerdos.<br>Tu amor es nuestro motor.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto40.jpg" alt="Foto 40" loading="lazy">
+                        <p>Eres un ángel en nuestras vidas.<br>Gracias por cuidar siempre de nosotros.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 21 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto41.jpg" alt="Foto 41" loading="lazy">
+                        <p>Gracias por tus palabras llenas de dulzura.<br>Eres el pilar de nuestras vidas.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto42.jpg" alt="Foto 42" loading="lazy">
+                        <p>Tu fortaleza nos motiva a seguir adelante.<br>Gracias por tu amor constante.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 22 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto43.jpg" alt="Foto 43" loading="lazy">
+                        <p>Cada día a tu lado es una bendición.<br>Gracias por tu entrega total.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto44.jpg" alt="Foto 44" loading="lazy">
+                        <p>Tu sonrisa es el mayor regalo del día.<br>Te queremos con todo el alma.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 23 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto45.jpg" alt="Foto 45" loading="lazy">
+                        <p>Gracias por enseñarnos con tanta paciencia.<br>Eres nuestra mayor heroína.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto46.jpg" alt="Foto 46" loading="lazy">
+                        <p>Tu amor infinito nos llena de gratitud.<br>Siempre a tu lado, mamá.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 24 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto47.jpg" alt="Foto 47" loading="lazy">
+                        <p>Gracias por transformar los días grises en luz.<br>Tu amor todo lo puede.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto48.jpg" alt="Foto 48" loading="lazy">
+                        <p>Contigo la vida siempre es más dulce.<br>Gracias por ser tan maravillosa.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 25 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto49.jpg" alt="Foto 49" loading="lazy">
+                        <p>Mamá, eres y serás siempre nuestro gran amor.<br>¡Gracias por todo hoy y siempre! 💖</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto50.jpg" alt="Foto 50" loading="lazy">
+                        <p>Gracias por cada instante inolvidable.<br>Te amamos con todo nuestro corazón.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 26 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto51.jpg" alt="Foto 51" loading="lazy">
+                        <p>Mamá, gracias por darme la vida y llenarla de amor. 💖<br>Eres mi primer hogar y mi lugar seguro.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto52.jpg" alt="Foto 52" loading="lazy">
+                        <p>Tu amor es el regalo más grande que he recibido.<br>Gracias por creer en mí incluso cuando yo dudaba.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 27 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto53.jpg" alt="Foto 53" loading="lazy">
+                        <p>Siempre encuentro paz en tus abrazos.<br>Tu sonrisa ilumina mis días.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto54.jpg" alt="Foto 54" loading="lazy">
+                        <p>Gracias por cada sacrificio que hiciste por mí.<br>Eres mi ejemplo de fortaleza y valentía.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 28 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto55.jpg" alt="Foto 55" loading="lazy">
+                        <p>Contigo aprendí el verdadero significado del amor.<br>Gracias por nunca rendirte conmigo.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto56.jpg" alt="Foto 56" loading="lazy">
+                        <p>Tu cariño ha sido mi mayor bendición.<br>Siempre serás mi inspiración.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 29 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto57.jpg" alt="Foto 57" loading="lazy">
+                        <p>Eres la mejor mamá que la vida pudo darme.<br>Gracias por cada consejo lleno de amor.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto58.jpg" alt="Foto 58" loading="lazy">
+                        <p>Tu paciencia es infinita.<br>Contigo los momentos simples se vuelven inolvidables.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 30 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto59.jpg" alt="Foto 59" loading="lazy">
+                        <p>Tu amor nunca ha conocido límites.<br>Gracias por cuidar de mí todos estos años.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto60.jpg" alt="Foto 60" loading="lazy">
+                        <p>Eres el corazón de nuestra familia.<br>Siempre encuentro esperanza en tus palabras.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 31 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto61.jpg" alt="Foto 61" loading="lazy">
+                        <p>Gracias por enseñarme a luchar por mis sueños.<br>Eres una mujer increíble.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto62.jpg" alt="Foto 62" loading="lazy">
+                        <p>Tu amor hace que todo sea mejor.<br>No importa la edad que tenga, siempre te necesitaré.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 32 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto63.jpg" alt="Foto 63" loading="lazy">
+                        <p>Gracias por enseñarme a nunca rendirme.<br>Tu bondad hace del mundo un lugar mejor.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto64.jpg" alt="Foto 64" loading="lazy">
+                        <p>Eres mi refugio en los días difíciles.<br>Gracias por cada desvelo y cada abrazo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 33 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto65.jpg" alt="Foto 65" loading="lazy">
+                        <p>Siempre estaré orgulloso(a) de ser tu hijo(a).<br>Eres mi mayor orgullo.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto66.jpg" alt="Foto 66" loading="lazy">
+                        <p>Gracias por celebrar cada uno de mis logros.<br>Tu felicidad también es la mía.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 34 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto67.jpg" alt="Foto 67" loading="lazy">
+                        <p>Eres un regalo de Dios para mi vida.<br>Gracias por enseñarme con el ejemplo.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto68.jpg" alt="Foto 68" loading="lazy">
+                        <p>Nunca dejaré de admirarte.<br>Eres la persona más especial de mi vida.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 35 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto69.jpg" alt="Foto 69" loading="lazy">
+                        <p>Gracias por llenar mi infancia de amor.<br>Tus abrazos curan cualquier tristeza.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto70.jpg" alt="Foto 70" loading="lazy">
+                        <p>Gracias por tu apoyo incondicional.<br>Siempre estarás en mi corazón.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 36 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto71.jpg" alt="Foto 71" loading="lazy">
+                        <p>Eres mi fuerza cuando siento que no puedo más.<br>Gracias por cada palabra de aliento.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto72.jpg" alt="Foto 72" loading="lazy">
+                        <p>Tu amor me acompaña a donde vaya.<br>Eres la razón de muchas de mis sonrisas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 37 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto73.jpg" alt="Foto 73" loading="lazy">
+                        <p>Gracias por hacer de nuestra casa un hogar.<br>Tu presencia hace todo más bonito.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto74.jpg" alt="Foto 74" loading="lazy">
+                        <p>Siempre has sido mi mejor ejemplo.<br>Gracias por enseñarme el valor de la familia.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 38 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto75.jpg" alt="Foto 75" loading="lazy">
+                        <p>Gracias por cada sonrisa compartida.<br>Tu amor ilumina nuestro camino.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto76.jpg" alt="Foto 76" loading="lazy">
+                        <p>Cada momento a tu lado es un tesoro.<br>Gracias por ser la mejor mamá.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 39 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto77.jpg" alt="Foto 77" loading="lazy">
+                        <p>Eres nuestra guía y nuestra inspiración.<br>Gracias por darnos siempre lo mejor.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto78.jpg" alt="Foto 78" loading="lazy">
+                        <p>Tu bondad y amor no tienen límites.<br>Te amamos infinitamente.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 40 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto79.jpg" alt="Foto 79" loading="lazy">
+                        <p>Gracias por tus abrazos de oso.<br>En ellos encuentro refugio y paz.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto80.jpg" alt="Foto 80" loading="lazy">
+                        <p>Gracias por hacernos sonreír cada día.<br>Eres la luz de nuestro hogar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 41 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto81.jpg" alt="Foto 81" loading="lazy">
+                        <p>Tu paciencia y comprensión nos guían.<br>Gracias por amarnos incondicionalmente.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto82.jpg" alt="Foto 82" loading="lazy">
+                        <p>Gracias por ser la piedra angular de la familia.<br>Te admiramos con todo el corazón.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 42 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto83.jpg" alt="Foto 83" loading="lazy">
+                        <p>Eres la reina de nuestros corazones.<br>Gracias por tanto amor y dedicación.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto84.jpg" alt="Foto 84" loading="lazy">
+                        <p>Cada recuérdame a tu lado es inolvidable.<br>Gracias por hacernos tan felices.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 43 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto85.jpg" alt="Foto 85" loading="lazy">
+                        <p>Gracias por cada consejo en el momento justo.<br>Tu sabiduría nos guía siempre.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto86.jpg" alt="Foto 86" loading="lazy">
+                        <p>Tu ternura llena nuestras vidas de alegría.<br>Eres única y especial.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 44 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto87.jpg" alt="Foto 87" loading="lazy">
+                        <p>Gracias por enseñarnos a amar con sinceridad.<br>Tu legado es de puro amor.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto88.jpg" alt="Foto 88" loading="lazy">
+                        <p>A tu lado la vida es infinitamente hermosa.<br>Gracias por ser como eres.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 45 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto89.jpg" alt="Foto 89" loading="lazy">
+                        <p>Gracias por regalarnos los mejores recuerdos.<br>Tu amor es nuestro motor.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto90.jpg" alt="Foto 90" loading="lazy">
+                        <p>Eres un ángel en nuestras vidas.<br>Gracias por cuidar siempre de nosotros.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 46 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto91.jpg" alt="Foto 91" loading="lazy">
+                        <p>Gracias por tus palabras llenas de dulzura.<br>Eres el pilar de nuestras vidas.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto92.jpg" alt="Foto 92" loading="lazy">
+                        <p>Tu fortaleza nos motiva a seguir adelante.<br>Gracias por tu amor constante.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 47 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto93.jpg" alt="Foto 93" loading="lazy">
+                        <p>Cada día a tu lado es una bendición.<br>Gracias por tu entrega total.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto94.jpg" alt="Foto 94" loading="lazy">
+                        <p>Tu sonrisa es el mayor regalo del día.<br>Te queremos con todo el alma.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 48 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto95.jpg" alt="Foto 95" loading="lazy">
+                        <p>Gracias por enseñarnos con tanta paciencia.<br>Eres nuestra mayor heroína.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto96.jpg" alt="Foto 96" loading="lazy">
+                        <p>Tu amor infinito nos llena de gratitud.<br>Siempre a tu lado, mamá.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 49 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto97.jpg" alt="Foto 97" loading="lazy">
+                        <p>Gracias por transformar los días grises en luz.<br>Tu amor todo lo puede.</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto98.jpg" alt="Foto 98" loading="lazy">
+                        <p>Contigo la vida siempre es más dulce.<br>Gracias por ser tan maravillosa.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOJA 50 -->
+            <div class="pagina">
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto99.jpg" alt="Foto 99" loading="lazy">
+                        <p>Mamá, eres y serás siempre nuestro gran amor.<br>¡Gracias por todo hoy y siempre! 💖</p>
+                    </div>
+                </div>
+                <div class="lado">
+                    <div class="contenedor-foto">
+                        <img src="./img/familia/Foto100.jpg" alt="Foto 100" loading="lazy">
+                        <p>Gracias por cada instante inolvidable.<br>Te amamos con todo nuestro corazón.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="barra-inferior">
+            <button class="btn-nav" id="btnAnterior" onclick="cambiarPagina(-1)">← Anterior</button>
+            <div class="numero-pagina" id="contadorPagina">Página 1 / 50</div>
+            <button class="btn-nav" id="btnSiguiente" onclick="cambiarPagina(1)">Siguiente →</button>
+        </div>
+    </div>
+
+    <script>
+        let paginaActual = 0;
+        const paginas = document.querySelectorAll('.pagina');
+        const totalPaginas = paginas.length;
+        const contadorPagina = document.getElementById('contadorPagina');
+        const btnAnterior = document.getElementById('btnAnterior');
+        const btnSiguiente = document.getElementById('btnSiguiente');
+
+        function actualizarNavegacion() {
+            paginas.forEach((pag, idx) => {
+                if (idx === paginaActual) {
+                    pag.classList.add('activa');
+                } else {
+                    pag.classList.remove('activa');
+                }
+            });
+
+            contadorPagina.textContent = `Página ${paginaActual + 1} / ${totalPaginas}`;
+            btnAnterior.disabled = (paginaActual === 0);
+            btnSiguiente.disabled = (paginaActual === totalPaginas - 1);
+        }
+
+        function cambiarPagina(direccion) {
+            const nuevaPagina = paginaActual + direccion;
+            if (nuevaPagina >= 0 && nuevaPagina < totalPaginas) {
+                paginaActual = nuevaPagina;
+                actualizarNavegacion();
+            }
+        }
+
+        document.querySelectorAll('.contenedor-foto').forEach(contenedor => {
+            contenedor.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.classList.toggle('mostrar-mensaje');
+            });
+        });
+
+        function ajustarTamanoImagenes() {
+            document.querySelectorAll('.contenedor-foto img').forEach(img => {
+                const processImage = () => {
+                    const contenedor = img.parentElement;
+                    const aspect = img.naturalWidth / img.naturalHeight;
+
+                    if (aspect < 0.9) {
+                        contenedor.classList.add('vertical');
+                        contenedor.classList.remove('horizontal');
+                    } else {
+                        contenedor.classList.add('horizontal');
+                        contenedor.classList.remove('vertical');
+                    }
+
+                    img.style.maxWidth = '100%';
+                    img.style.maxHeight = '100%';
+                    img.style.objectFit = 'contain';
+                    img.style.objectPosition = 'top center';
+                };
+
+                if (img.complete && img.naturalWidth !== 0) {
+                    processImage();
+                } else {
+                    img.addEventListener('load', processImage);
+                }
+            });
+        }
+
+        function crearCorazones() {
+            const container = document.getElementById('corazonesContainer');
+            if (!container) return;
+            const cantidad = 15;
+            for (let i = 0; i < cantidad; i++) {
+                const corazon = document.createElement('div');
+                corazon.classList.add('corazon');
+                corazon.innerHTML = '💖';
+                corazon.style.left = Math.random() * 100 + 'vw';
+                corazon.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                corazon.style.animationDelay = (Math.random() * 5) + 's';
+                corazon.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                container.appendChild(corazon);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            actualizarNavegacion();
+            ajustarTamanoImagenes();
+            crearCorazones();
+        });
+
+        window.addEventListener('resize', ajustarTamanoImagenes);
+    </script>
+
+<script>
+    // Continuar la música desde el punto exacto guardado.
+    const musicaAlbum = document.getElementById("music");
+
+    function restaurarMusicaAlbum() {
+        if (!musicaAlbum) return;
+
+        const tiempo = parseFloat(localStorage.getItem("musicTime") || "0");
+        const estabaReproduciendo = localStorage.getItem("musicPlaying") === "true";
+
+        const continuar = () => {
+            try {
+                if (Number.isFinite(tiempo) && tiempo > 0) {
+                    musicaAlbum.currentTime = tiempo;
+                }
+            } catch (e) {}
+
+            if (estabaReproduciendo) {
+                musicaAlbum.play().catch(() => {});
+            }
+        };
+
+        if (musicaAlbum.readyState >= 1) continuar();
+        else musicaAlbum.addEventListener("loadedmetadata", continuar, { once: true });
+    }
+
+    restaurarMusicaAlbum();
+
+    if (musicaAlbum) {
+        musicaAlbum.addEventListener("timeupdate", () => {
+            localStorage.setItem("musicTime", musicaAlbum.currentTime);
+        });
+    }
+
+    // Navegación táctil: deslizar izquierda/derecha para cambiar de hoja.
+    let inicioX = 0;
+    let inicioY = 0;
+    const areaAlbum = document.getElementById("contenidoPaginas");
+
+    if (areaAlbum) {
+        areaAlbum.addEventListener("touchstart", (e) => {
+            if (!e.touches.length) return;
+            inicioX = e.touches[0].clientX;
+            inicioY = e.touches[0].clientY;
+        }, { passive: true });
+
+        areaAlbum.addEventListener("touchend", (e) => {
+            if (!e.changedTouches.length) return;
+
+            const finX = e.changedTouches[0].clientX;
+            const finY = e.changedTouches[0].clientY;
+            const dx = finX - inicioX;
+            const dy = finY - inicioY;
+
+            if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) {
+                cambiarPagina(dx < 0 ? 1 : -1);
+            }
+        }, { passive: true });
+    }
+</script>
+
+</body>
+</html>
